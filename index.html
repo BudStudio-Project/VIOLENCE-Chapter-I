@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VIOLENCE</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
+<style>
+:root{--bg:#000;--text:#e8e4d0;--blood:#e0102a;--steel:#8d939c;--cyan:#5fd0e0}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font:22px/1.2 VT323,monospace}
+#rot{position:fixed;inset:0;overflow:auto}
+#rot.rot{inset:auto;left:0;top:0;transform-origin:0 0}
+[hidden]{display:none}
+#orient h2{font-weight:400;font-size:34px;margin:24px 0}
+#orient button{width:100%;font-size:30px;border:2px solid var(--steel);margin-bottom:12px}
+main{max-width:30rem;margin:auto;padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom))}
+h1{font-size:80px;font-weight:400;line-height:.9;color:var(--blood);text-shadow:4px 4px 0 #4a0009}
+.sub{color:var(--steel);margin:8px 0 24px}
+#menu{max-width:none;min-height:100%;display:flex;flex-direction:column}
+nav{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:auto}
+button{font:inherit;color:inherit;background:none;border:0;text-align:left;padding:10px 14px;cursor:pointer}
+nav button{width:11rem;font-size:32px;border-left:4px solid var(--blood)}
+button:hover,button:focus-visible{background:var(--blood);color:#fff;outline:0}
+#credit{text-align:left;margin-top:12px;color:var(--steel)}
+#menu{position:relative}
+#menu>:not(#feed){position:relative;z-index:1}
+h1,.sub,#credit{align-self:flex-start}
+#feed{position:absolute;top:0;bottom:0;right:0;width:75%;overflow:hidden;pointer-events:none;color:var(--blood);white-space:pre;line-height:1.05}
+#feed div{position:absolute;top:0;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-50%)}}
+@media (prefers-reduced-motion:reduce){#feed div{animation:none}}
+#fade{position:fixed;inset:0;background:#000;z-index:9;opacity:0;pointer-events:none;transition:opacity .5s}
+#fade.on{opacity:1;pointer-events:auto}
+</style>
+</head>
+<body>
+<div id="fade"></div>
+<div id="rot">
+<main id="orient">
+  <h2>CHOOSE YOUR ORIENTATION</h2>
+  <button data-o="portrait">Portrait</button>
+  <button data-o="land">Landscape</button>
+  <button data-o="manual">Manual Landscape</button>
+</main>
+<main id="menu" hidden>
+  <div id="feed" aria-hidden="true"></div>
+  <h1>VIOLENCE</h1>
+  <p class="sub">So... Brutal &gt;:D</p>
+  <nav>
+    <button data-go="VIOLENCE.html">Play</button>
+    <button data-go="https://budstudio-project.github.io/VIOLENCE-PVP/">PvP</button>
+    <button id="obtn">Orientation</button>
+    <button id="cbtn" aria-expanded="false">Credit</button>
+  </nav>
+  <p id="credit" hidden>Game &amp; Lore: bob<br>3D Models: Bud3D</p>
+</main>
+</div>
+<script>
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{
+  document.getElementById('fade').classList.add('on');
+  setTimeout(()=>location.href=b.dataset.go+(mode&&!b.dataset.go.startsWith('http')?'#'+mode:''),600);
+});
+/* balik dari game pakai tombol Back: layar hitamnya dibuang */
+addEventListener('pageshow',()=>document.getElementById('fade').classList.remove('on'));
+document.getElementById('obtn').onclick=()=>{document.getElementById('menu').hidden=true;document.getElementById('orient').hidden=false};
+document.getElementById('cbtn').onclick=e=>{const c=document.getElementById('credit');c.hidden=!c.hidden;e.target.setAttribute('aria-expanded',!c.hidden)};
+/* Script berjalan ke atas. Isinya digandakan supaya sambungannya mulus. */
+const LINES=`BOOT V-721-EXCELSUS
+const MAX=60;
+function punch(){
+  if(P.parry>0)return;
+  P.parry=.4;
+}
+AREA CLEAR. RESIDENTS: 0
+spawn('run');
+spawn('spit');
+spawn('hunt');
+spawn('big');
+TARGET NEUTRALIZED.
+RESOURCE RECOVERED.
+if(P.life<10){
+  say('FUEL CRITICAL');
+}
+SUBJECT: CHOIR. STATUS: SILENT
+PAYMENT REQUESTED. FUNDS: 0
+while(alive){
+  survive();
+  escape();
+}
+ERROR: BOOT CANNOT BE REFUSED.
+DIRECTIVE OVERRIDE. SURVIVE.
+MASTER: NOT RESPONDING
+STRUCTURE: OCCUPIED.
+CORRECTION: ALIVE.
+const TYPES={run,spit,hunt,big};
+function hook(){
+  if(P.hookCd>0)return;
+}
+function die(){
+  P.life=0;
+  state='dead';
+}
+UNKNOWN UNIT. PRIORITY: LOW
+SUBJECT: GUARD UNIT.
+CONSUMPTION: CONTINUOUS
+TASK: EXCAVATION.
+OPERATOR: NONE.
+SIGNATURE MATCH: EMINENS
+for(const f of foes){
+  hurtFoe(f,dmg);
+}
+RECORD EMPTY. RESTORING...
+RESTORING COMPLETE.
+NO ONE LEFT TO PROTECT
+`;
+const L=LINES.trim().split('\n');
+/* tiap lapisan: [ukuran px, kejelasan, kecepatan px per detik, posisi kiri %] */
+[[12,.18,40,0],[13,.22,55,38],[11,.15,30,70],[16,.4,120,12],[17,.45,170,55],[14,.3,85,28],
+ [15,.35,100,78],[22,.55,220,34],[30,.7,300,5],[42,.16,70,20],[26,.6,380,62],[12,.5,260,48]
+].forEach(([size,op,speed,x],i)=>{
+  const d=document.createElement('div'),k=i*7%L.length;
+  d.textContent=([...L.slice(k),...L.slice(0,k)].join('\n')+'\n').repeat(6);
+  d.style.cssText=`font-size:${size}px;opacity:${op};left:${x}%;animation-duration:${L.length*3*size*1.05/speed}s;animation-delay:-${i*1.7}s`;
+  document.getElementById('feed').appendChild(d);
+});
+
+/* Orientasi: cara rotasinya sama dengan game asli */
+const el=document.getElementById('rot');let rot=false,mode='';
+function sizeRot(){
+  if(rot){el.classList.add('rot');el.style.width=innerHeight+'px';el.style.height=innerWidth+'px';el.style.transform='translateX('+innerWidth+'px) rotate(90deg)'}
+  else{el.classList.remove('rot');el.style.width=el.style.height=el.style.transform=''}
+}
+addEventListener('resize',sizeRot);
+async function apply(m){
+  mode=m;rot=m==='manual';sizeRot();
+  if(m==='land'){try{await document.documentElement.requestFullscreen()}catch(e){}try{await screen.orientation.lock('landscape')}catch(e){}}
+  else if(document.fullscreenElement){try{screen.orientation.unlock()}catch(e){}try{await document.exitFullscreen()}catch(e){}}
+  try{localStorage.setItem('vio-orient',m)}catch(e){}
+  document.getElementById('orient').hidden=true;document.getElementById('menu').hidden=false;
+}
+document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>apply(b.dataset.o));
+/* pilihan tersimpan: langsung dipakai, Landscape dikunci ulang tiap layar disentuh */
+let saved='';try{saved=localStorage.getItem('vio-orient')||''}catch(e){}
+if(saved)apply(saved);
+addEventListener('click',e=>{if(mode==='land'&&!document.fullscreenElement&&!e.target.closest('[data-o],#obtn'))apply('land')});
+</script>
+</body>
+</html>
