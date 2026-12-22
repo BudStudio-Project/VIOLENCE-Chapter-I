@@ -1,9 +1,11 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/* matikan zoom ketuk dua kali / cubit, tahan teks & menu tahan */
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><style>
+*{touch-action:manipulation}
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/* matikan zoom ketuk dua kali / cubit, tahan teks & menu tahan */
 html,body{touch-action:pan-x pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 </style></head><body>
 <title>VIOLENCE</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="A PSX-style fast first-person arena game for phone or desktop: you are a caretaker AI in a dead space colony, burning blood as fuel. Punch with hit stop, parry, dash, slide, wall jump and hook against the infected who see you as a threat.">
+<meta name="claude:search" content="A PSX-style fast first-person arena game for phone or desktop: you are Excelsus, a cold War Machine trapped beneath a fallen colony, burning blood as fuel. Punch with hit stop, parry, dash, slide, wall jump and hook against the Devils of The Glutted who see you as food.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
 <style>
 /* Layout: pixelated full-screen 3D, countdown top centre, thumb controls */
@@ -148,7 +150,7 @@ label{display:flex;gap:10px;align-items:center;font-size:18px}input[type=range]{
   <div id="boot" aria-live="polite"></div>
   <div class="rest">
   <h1 id="title">VIOLENCE</h1>
-  <p class="sub" id="sub">V-721-EXCELSUS. Built to manage, train and protect the colony's residents. The residents are gone. The infected remain, and they have marked you a threat. Your fuel is failing. Blood burns.</p>
+  <p class="sub" id="sub">V-721-EXCELSUS. War Machine. Built as the Key to Peace. The colony is gone. The Glutted remains, and it has marked you as food. Your power is failing. Blood burns.</p>
   <button id="go">BOOT</button>
   <details id="more"><summary>CONTROLS / SETTINGS</summary>
   <dl>
@@ -541,7 +543,7 @@ const scr=draw=>{const c=document.createElement('canvas');c.width=128;c.height=7
 const stripes=(g,y,h,c1,c2)=>{g.fillStyle=c2;g.fillRect(0,y,128,h);g.fillStyle=c1;for(let x=-h;x<128+h;x+=16){g.beginPath();g.moveTo(x,y+h);g.lineTo(x+8,y+h);g.lineTo(x+8+h,y);g.lineTo(x+h,y);g.fill()}};
 Object.assign(M,{
  warn:scr(g=>{g.fillStyle='#1a0000';g.fillRect(0,0,128,72);stripes(g,0,9,'#e8b800','#111');stripes(g,63,9,'#e8b800','#111');
-  g.fillStyle='#ff2a2a';g.font='bold 22px monospace';g.fillText('WARNING',64,28);g.fillStyle='#ffd23a';g.font='bold 9px monospace';g.fillText('INFECTED DETECTED',64,47)}),
+  g.fillStyle='#ff2a2a';g.font='bold 22px monospace';g.fillText('WARNING',64,28);g.fillStyle='#ffd23a';g.font='bold 9px monospace';g.fillText('DEVILS DETECTED',64,47)}),
  info:scr(g=>{g.fillStyle='#04141a';g.fillRect(0,0,128,72);g.strokeStyle='#5fd0e0';g.lineWidth=2;g.strokeRect(3,3,122,66);
   g.fillStyle='#5fd0e0';g.font='bold 12px monospace';g.fillText('COLONY INFO',64,15);g.textAlign='left';g.font='bold 9px monospace';g.fillStyle='#d9d6cc';
   g.fillText('SECTOR: EDGE OF EDEN',10,32);g.fillText('RESIDENTS: 0',10,46);g.fillText('STATUS: ABANDONED',10,60)}),
@@ -552,7 +554,7 @@ Object.assign(M,{
   g.fillStyle='#000';g.fillRect(14,36,100,9);g.fillStyle='#e0102a';g.fillRect(14,36,14,9);g.strokeStyle='#5fd0e0';g.lineWidth=1;g.strokeRect(14.5,36.5,99,8);
   g.fillStyle='#5fd0e0';g.font='bold 10px monospace';g.fillText('BLOOD BURNS',64,60)}),
  sys:scr(g=>{g.fillStyle='#021208';g.fillRect(0,0,128,72);g.fillStyle='#2fe070';g.textAlign='left';g.font='bold 9px monospace';
-  g.fillText('> UNIT V-721 ONLINE',6,12);g.fillText('> RESIDENTS: 0',6,26);g.fillText('> INFECTED: MANY',6,40);g.fillStyle='#e0102a';g.fillText('> THREAT: YOU',6,54);g.fillStyle='#2fe070';g.fillRect(6,60,6,7)})});
+  g.fillText('> UNIT V-721 ONLINE',6,12);g.fillText('> RESIDENTS: 0',6,26);g.fillText('> DEVILS: MANY',6,40);g.fillStyle='#e0102a';g.fillText('> THREAT: YOU',6,54);g.fillStyle='#2fe070';g.fillRect(6,60,6,7)})});
 const gScr=new T.BoxGeometry(.1,1.8,3.58),gBez=new T.BoxGeometry(.1,1.85,3.75),gArm=new T.BoxGeometry(1,.05,1),tilt=-7.6*Math.PI/180,TVS=[];
 /* wx,wz = titik di dinding, cy = tinggi tengah layar, face = arah hadap (E +x, W -x, S +z, N -z), s = skala. Lengan 1 stud menjulur dari dinding, layar miring ke bawah */
 function mountTV(wx,wz,cy,face,s,kind){
@@ -1381,7 +1383,7 @@ $('resNext').onclick=()=>{if(state!=='result')return;$('res').style.display='non
   state='dead';end('PRE-ACT CLEAR','Next act is not built yet.','REPLAY')};
 window.actClear=actClear;
 function die(){P.life=0;state='dead';deathSnd();const s=Math.floor(survived);best=Math.max(best,s);try{localStorage.setItem('pd-best',best)}catch(e){}
-  end('FUEL EMPTY',`Fuel empty after ${s} seconds. ${kills} infected destroyed. Longest run: ${best} seconds. V-721-EXCELSUS offline. Nobody left to notice.`,'REBOOT');if(window.VIO_DEATH)window.VIO_DEATH({tone})}
+  end('FUEL EMPTY',`Fuel empty after ${s} seconds. ${kills} devils destroyed. Longest run: ${best} seconds. V-721-EXCELSUS offline. Nobody left to notice.`,'REBOOT');if(window.VIO_DEATH)window.VIO_DEATH({tone})}
 
 /* combat */
 const aim=()=>V(0,0,-1).applyEuler(cam.rotation);
@@ -1460,11 +1462,11 @@ addEventListener('pointerup',release);addEventListener('pointercancel',release);
 function clearInput(){for(const k in keys)keys[k]=false;for(const id in ptr)release({pointerId:id});inp.fire=false;inp.x=inp.y=0;pressed={};if(P)P.dp=false}
 
 /* menu */
-function end(t,s,b){clearInput();slideSnd(false,0);$('title').textContent=t;$('sub').textContent=s;$('go').textContent=b;$('menu').style.display='flex';$('touch').hidden=true;document.exitPointerLock&&document.exitPointerLock()}
+function end(t,s,b){clearInput();slideSnd(false,0);$('title').textContent=t;$('sub').textContent=s;$('go').textContent=b;$('menu').style.display='flex';$('touch').hidden=true;document.exitPointerLock&&document.exitPointerLock();window.MUSIC&&MUSIC.duck(state==='dead'?0:.25)}
 function pause(){if(state!=='play')return;state='paused';end('PAUSED','Systems on hold. Fuel burn suspended.','RESUME')}
 $('pause').onclick=pause;document.addEventListener('visibilitychange',()=>document.hidden&&pause());
 $('wob').onchange=()=>wobble.value=$('wob').checked&&!HQ?1:0;
-$('go').onclick=()=>{try{if(CULLCFG.audio!==false){ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}else ac=null}catch(e){}
+$('go').onclick=()=>{try{if(CULLCFG.audio!==false){ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();window.MUSIC&&(MUSIC.start(ac),MUSIC.duck(1))}else ac=null}catch(e){}
   if(state!=='paused')reset();state='play';$('menu').style.display='none';$('touch').hidden=!touch;$('go').blur();if(!touch)lock()};
 
 /* update */
@@ -1706,7 +1708,7 @@ async function main(){
   setCur(add());await sleep(550);
   /* UNIT INFORMATION: awalnya kosong */
   await type(add(),'UNIT INFORMATION:','c');
-  const info=[['Name:','V-721 EXCELSUS'],['AI Inside:','Excelsus OS'],['Model:','V-721-2829']],vals=[];
+  const info=[['Name:','V-721 EXCELSUS'],['Class:','War Machine'],['Model:','V-721-2829']],vals=[];
   for(const [k] of info){const r=add('row');await type(r,k,'',16);const v=document.createElement('span');v.className='f';r.appendChild(v);vals.push(v)}
   await sleep(900);
   const recS=await type(add(),'RECORD EMPTY. RESTORING...','r',20);await sleep(700);
@@ -1790,11 +1792,11 @@ window.VIO_DEATH=async function(o){
   setTimeout(()=>fl.remove(),400);
   await sl(450);
   /* 2. log kerusakan */
-  await line('ERROR: Arm Guard Unit #1 Not Responding','r',150);await line('ERROR: Arm Guard Unit #2 Not Responding','r',150);gap();await sl(300);
+  await line('ERROR: Arm Unit #1 Not Responding','r',150);await line('ERROR: Arm Unit #2 Not Responding','r',150);gap();await sl(300);
   await line('WARNING: Combat Mode has been deactivated due to damage to both hand units.','w',260);gap();await sl(450);
-  await line('ERROR: Leg Guard Unit #1 Not Responding','r',150);await line('ERROR: Leg Guard Unit #2 Not Responding','r',150);gap();await sl(120);
+  await line('ERROR: Leg Unit #1 Not Responding','r',150);await line('ERROR: Leg Unit #2 Not Responding','r',150);gap();await sl(120);
   await line('WARNING: Travel Mechanics have been deactivated due to damage to both leg units.','w',260);gap();await sl(200);
-  await line('ERROR: Head Guard Unit Not Responding','r',150);gap();await sl(120);
+  await line('ERROR: Head Unit Not Responding','r',150);gap();await sl(120);
   await line('WARNING: Critical damage detected in the head.','w',260);gap();await sl(350);
   await line('WARNING: Critical damage to the blood absorption system and cardiac system detected in the torso.','w',260);gap();await sl(600);
   await line('STATUS: Initiating Total Reset in','c');
@@ -1821,5 +1823,12 @@ main();
 </script>
 
 <script src="sfx.js"></script>
-<script>addEventListener('dblclick',e=>e.preventDefault(),{passive:false});</script>
+<script src="Music.js"></script>
+<script>
+/* anti zoom: ketuk kedua yang cepat dibatalkan (tombol menu & slider dikecualikan), cubit juga ditolak */
+(()=>{let last=0;const no=e=>{if(e.cancelable)e.preventDefault()},o={passive:false,capture:true};
+addEventListener('touchend',e=>{const n=Date.now();if(n-last<350&&!(e.target.closest&&e.target.closest('button,input,a,select')))no(e);last=n},o);
+for(const t of ['dblclick','gesturestart','gesturechange'])addEventListener(t,no,o);
+addEventListener('touchmove',e=>{if(e.touches.length>1&&!(e.target.closest&&e.target.closest('#touch,canvas')))no(e)},o)})();
+</script>
 </body></html>
