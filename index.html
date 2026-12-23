@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -11,7 +11,7 @@
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font:22px/1.2 VT323,monospace}
 #rot{position:fixed;inset:0;overflow:auto}
 #rot.rot{inset:auto;left:0;top:0;transform-origin:0 0}
-[hidden]{display:none}
+[hidden]{display:none!important}
 #orient h2{font-weight:400;font-size:34px;margin:24px 0}
 #orient button{width:100%;font-size:30px;border:2px solid var(--steel);margin-bottom:12px}
 main{max-width:30rem;margin:auto;padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom))}
@@ -32,6 +32,55 @@ h1,.sub,#credit{align-self:flex-start}
 @media (prefers-reduced-motion:reduce){#feed div{animation:none}}
 #fade{position:fixed;inset:0;background:#000;z-index:9;opacity:0;pointer-events:none;transition:opacity .5s}
 #fade.on{opacity:1;pointer-events:auto}
+/* menu terminal */
+#rot{container-type:size}
+#menu{isolation:isolate}
+#menu::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#0006 2px 4px)}
+#menu::after{content:"";position:absolute;left:0;top:0;bottom:0;width:62%;z-index:0;pointer-events:none;background:linear-gradient(90deg,#000 75%,#0000)}
+@keyframes pulse{to{opacity:.45}}
+#feed{z-index:1;width:100%;opacity:.8;-webkit-mask-image:linear-gradient(90deg,#0000 15%,#0003 45%,#000 85%);mask-image:linear-gradient(90deg,#0000 15%,#0003 45%,#000 85%)}
+.tag{color:var(--cyan);font-size:18px}
+h1{font-size:clamp(64px,24cqw,128px);animation:glitch 4s steps(1) infinite}
+@keyframes glitch{92%{transform:translate(-4px,0);text-shadow:8px 0 0 var(--cyan),-4px 0 0 #4a0009}95%{transform:translate(3px,1px)}97%{transform:none}}
+nav{counter-reset:n;width:min(100%,20rem)}
+nav button{width:100%;display:flex;gap:14px;font-size:34px;background:#000c;border:1px solid #e0102a66;border-left:6px solid var(--blood)}
+nav button::before{counter-increment:n;content:"0" counter(n);color:var(--steel);font-size:20px;align-self:center}
+nav button:active{background:var(--blood);color:#fff;transform:translateX(8px)}
+.stat{align-self:stretch;display:flex;justify-content:space-between;gap:12px;margin-top:16px;border-top:1px solid #e0102a66;padding-top:8px;color:var(--steel);font-size:18px}
+/* daftar samping bertingkat */
+nav{margin-left:-20px;width:min(80%,19rem);gap:4px}
+nav button{border:0;background:linear-gradient(90deg,#000 45%,#0000);padding-left:20px;font-size:32px;text-transform:uppercase;letter-spacing:3px;transition:padding .15s,font-size .15s}
+nav button:nth-child(2){padding-left:34px}
+nav button:nth-child(3){padding-left:48px}
+nav button:nth-child(4){padding-left:62px}
+nav button:first-child{font-size:54px;background:linear-gradient(90deg,var(--blood),#0000 85%);color:#fff}
+nav button:hover,nav button:focus-visible,nav button:active{background:linear-gradient(90deg,var(--blood),#0000);transform:none;letter-spacing:6px}
+nav button::before{font-size:16px}
+/* daftar tombol bisa di-scroll */
+#menu{height:100%;min-height:0}
+#menu>*{flex-shrink:0}
+#menu>nav{flex:1 1 0;min-height:130px;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;justify-content:flex-start;margin-top:8px;-webkit-mask-image:linear-gradient(#000 80%,#0000);mask-image:linear-gradient(#000 80%,#0000);padding-bottom:32px}
+nav button{flex-shrink:0}
+nav button:nth-child(5){padding-left:76px}
+nav button:nth-child(6){padding-left:90px}
+nav button:nth-child(7){padding-left:104px}
+#note{color:var(--cyan);min-height:1.2em}
+#off{position:fixed;inset:0;z-index:10;background:#000;display:grid;place-content:center;text-align:center;color:var(--blood);font-size:32px}
+@container (max-height:500px){
+ #menu{padding-top:12px;padding-bottom:12px}
+ h1{font-size:72px}
+ .sub{margin:4px 0 8px}
+ nav{gap:0}
+ nav button{font-size:26px;padding-top:5px;padding-bottom:5px}
+ nav button:first-child{font-size:40px}
+ .tag,.sub,.stat{display:none}
+}
+@media (prefers-reduced-motion:reduce){h1,#menu::after{animation:none}}
+#tab h2{font-weight:400;font-size:56px;color:var(--blood);border-bottom:2px solid var(--blood);margin:8px 0 16px;text-transform:uppercase}
+#tab p,#tab summary{margin-bottom:12px}
+#tab summary{font-size:30px;cursor:pointer}
+#back{color:var(--steel);padding-left:0}
+#body button{display:block;width:100%;font-size:32px;border-left:4px solid var(--blood);margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -45,26 +94,51 @@ h1,.sub,#credit{align-self:flex-start}
 </main>
 <main id="menu" hidden>
   <div id="feed" aria-hidden="true"></div>
+  <p class="tag">&gt; UNIT V-721 EXCELSUS // ONLINE</p>
   <h1>VIOLENCE</h1>
   <p class="sub">So... Brutal &gt;:D</p>
   <nav>
-    <button data-go="VIOLENCE.html">Play</button>
-    <button data-go="https://budstudio-project.github.io/VIOLENCE-PVP/">PvP</button>
-    <button id="obtn">Orientation</button>
-    <button id="cbtn" aria-expanded="false">Credit</button>
+    <button data-tab="play">Play</button>
+    <button data-tab="ost">OST</button>
+    <button data-tab="lib">Library</button>
+    <button data-tab="orien">Orientation</button>
+    <button data-tab="cred">Credit</button>
+    <button data-tab="exit">Exit</button>
   </nav>
-  <p id="credit" hidden>CREDIT:<br>Thx To:<br>Creative Director: @Bob<br>Lore Maker: @Bob &amp; @Claude<br>Script and Coder: @Claude<br>Music Composer: @Gemini<br>Home of Violence Game: @GitHub<br><br>By BudStudio - Indonesia, Des, 2026 — ©All Rights Reserved</p>
+  <p class="stat" aria-hidden="true"><span>RESIDENTS: 0</span><span>FUEL: BLOOD</span></p>
 </main>
+<section id="tab" hidden aria-labelledby="ttl"><button id="back">&lt; Back</button><h2 id="ttl"></h2><div id="body"></div></section>
+<template id="t-play"><p>ACT I. Get out alive.</p><button data-go="VIOLENCE.html">Walkthrough</button><p>Fight other players.</p><button data-go="https://budstudio-project.github.io/VIOLENCE-PVP/">PvP</button></template>
+<template id="t-ost"><p>01. Beneath the Dark Ruler<br><small>Hades, Act I — COMING SOON</small></p></template>
+<template id="t-lib">
+<details><summary>Excelsus</summary><p>A cold War Machine. Its goal: stay operational and get out alive.</p></details>
+<details><summary>The Glutted</summary><p>A living Hell. Many minds in one mass, with no leader.</p></details>
+<details><summary>Hades</summary><p>Ruler of the Underworld, down in the sewers to hold back the flood of souls.</p></details></template>
+<template id="t-orien"><button data-o="portrait">Portrait</button><button data-o="land">Landscape</button><button data-o="manual">Manual Landscape</button></template>
+<template id="t-cred"><p>Thx To:<br>Creative Director: @Bob<br>Lore Maker: @Bob &amp; @Claude<br>Script and Coder: @Claude<br>Music Composer: @Gemini<br>Home of Violence Game: @GitHub<br><br>By BudStudio - Indonesia, Dec, 2026 — ©All Rights Reserved</p></template>
+<template id="t-exit"><p>Shut down the unit?</p><button data-off>Shutdown</button></template>
 </div>
 <script>
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{
-  document.getElementById('fade').classList.add('on');
-  setTimeout(()=>location.href=b.dataset.go+(mode&&!b.dataset.go.startsWith('http')?'#'+mode:''),600);
-});
 /* balik dari game pakai tombol Back: layar hitamnya dibuang */
 addEventListener('pageshow',()=>document.getElementById('fade').classList.remove('on'));
-document.getElementById('obtn').onclick=()=>{document.getElementById('menu').hidden=true;document.getElementById('orient').hidden=false};
-document.getElementById('cbtn').onclick=e=>{const c=document.getElementById('credit');c.hidden=!c.hidden;e.target.setAttribute('aria-expanded',!c.hidden)};
+/* tiap tombol menu membuka tab sendiri */
+const $=id=>document.getElementById(id);
+const closeTab=()=>{$('tab').hidden=true;$('menu').hidden=false};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
+  $('ttl').textContent=b.textContent;$('body').replaceChildren($('t-'+b.dataset.tab).content.cloneNode(true));
+  $('menu').hidden=true;$('tab').hidden=false;$('rot').scrollTop=0;
+});
+$('back').onclick=closeTab;
+$('body').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.go){$('fade').classList.add('on');setTimeout(()=>location.href=b.dataset.go+(mode&&!b.dataset.go.startsWith('http')?'#'+mode:''),600)}
+  else if(b.dataset.o){apply(b.dataset.o);closeTab()}
+  else if('off' in b.dataset){
+    window.close();/* sering ditolak browser, jadi ada layar mati */
+    const d=document.createElement('div');d.id='off';d.textContent='SYSTEM OFFLINE. TAP TO REBOOT.';
+    d.onclick=()=>{d.remove();closeTab()};document.body.appendChild(d);
+  }
+};
 /* Script berjalan ke atas. Isinya digandakan supaya sambungannya mulus. */
 const LINES=`BOOT V-721-EXCELSUS
 const MAX=60;
@@ -143,7 +217,7 @@ document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>apply(b.dataset.o
 /* pilihan tersimpan: langsung dipakai, Landscape dikunci ulang tiap layar disentuh */
 let saved='';try{saved=localStorage.getItem('vio-orient')||''}catch(e){}
 if(saved)apply(saved);
-addEventListener('click',e=>{if(mode==='land'&&!document.fullscreenElement&&!e.target.closest('[data-o],#obtn'))apply('land')});
+addEventListener('click',e=>{if(mode==='land'&&!document.fullscreenElement&&!e.target.closest('[data-o],[data-tab=orien]'))apply('land')});
 </script>
 <script src="Music.js"></script>
 </body>

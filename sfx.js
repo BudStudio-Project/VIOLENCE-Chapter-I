@@ -131,6 +131,11 @@ function deathSnd(){if(play('death',.9))return;
   for(let i=0;i<9;i++)nz(.08+i*.13+Math.random()*.08,.04,'highpass',3000,1800,1,.2*(1-i/11),.001)}
 function shotgunSnd(){if(play('shotgun',.9,.96+Math.random()*.08))return;boom(.3,.3)}
 
-const F={nailSnd,beamSnd,lowFuelSnd,dieSnd,spitSnd,roarSnd,bootSnd,deathSnd,revolverSnd,shotgunSnd,tone,boom,stepSnd,slideSnd,punchSnd,wetSnd,slamSnd,kbSnd,doorSnd};
+/* langkah di air: kecipak (noise) + bunyi "plup" + percikan kecil */
+function splashSnd(k=1){const r=.85+Math.random()*.3;
+  nz(0,.18,'bandpass',1400*r,450,.9,.45*k,.008);nz(.02,.3,'lowpass',900*r,180,.7,.35*k,.02);
+  ot(.01,.11,'sine',190*r,80,.22*k);
+  for(let i=0;i<3;i++)nz(.07+Math.random()*.14,.04,'highpass',2500+Math.random()*2000,1800,1,.12*k)}
+const F={splashSnd,nailSnd,beamSnd,lowFuelSnd,dieSnd,spitSnd,roarSnd,bootSnd,deathSnd,revolverSnd,shotgunSnd,tone,boom,stepSnd,slideSnd,punchSnd,wetSnd,slamSnd,kbSnd,doorSnd};
 const out={};for(const n in F)out[n]=(c,...a)=>{ac=c;F[n](...a)};
 return out})();
